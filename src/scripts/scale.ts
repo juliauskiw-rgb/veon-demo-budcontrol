@@ -22,6 +22,8 @@ if (root && stage && zone && input && rail && dateText) {
   // The other five frames are requested after the first screen has loaded, or at the first touch of the scale.
   const load = () => {
     if (pictures[0]) return;
+    const folder = new URL(".", pictures[last].querySelector("img")!.src).href;
+    const full = (set = "") => set.split(", ").map((c) => folder + c).join(", ");
     for (let i = 0; i < last; i++) {
       const f = frames[i];
       const picture = document.createElement("picture");
@@ -29,15 +31,15 @@ if (root && stage && zone && input && rail && dateText) {
       const source = document.createElement("source");
       source.type = "image/avif";
       source.sizes = "100vw";
-      source.srcset = f.avif ?? "";
+      source.srcset = full(f.avif);
       const img = new Image(1700, 1022);
       img.alt = f.alt;
       img.sizes = "100vw";
       picture.append(source, img);
       picture.setAttribute("aria-hidden", "true");
       stage.insertBefore(picture, pictures[last]);
-      img.srcset = f.webp ?? "";
-      img.src = f.src ?? "";
+      img.srcset = full(f.webp);
+      img.src = full(f.src);
       pictures[i] = picture;
       ready[i] = img.decode().catch(() => undefined);
     }

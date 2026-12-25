@@ -37,7 +37,9 @@ const data = await Promise.all(
       getImage({ src: m.img, width: 1700, widths, format: "avif", quality: 46 }),
       getImage({ src: m.img, width: 1700, widths, format: "webp", quality: 68 }),
     ]);
-    return { ...base, avif: avif.srcSet.attribute, webp: webp.srcSet.attribute, src: webp.src };
+    // File names only: scale.ts adds the folder of the visible photo, so the frames load under any site address.
+    const names = (v: string) => v.replace(/[^\s,]*\/(?=[^\s,/]+)/g, "");
+    return { ...base, avif: names(avif.srcSet.attribute), webp: names(webp.srcSet.attribute), src: names(webp.src) };
   }),
 );
 ---

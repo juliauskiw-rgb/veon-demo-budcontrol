@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import { phone, morePhones, email, mapUrl, socials } from "../data/site";
+---
+<Section id="contacts" rec="R-005" class="contacts on-brand">
+  <div class="container">
+    <h2>Запитайте про квартиру або приїжджайте на Київську, 7-Д</h2>
+    <a class="contacts__phone nowrap plain-link" href={phone.href}>{phone.label}</a>
+    <div class="contacts__grid">
+      <ul>
+        {morePhones.map((p) => <li><a class="plain-link nowrap" href={p.href}>{p.label}</a></li>)}
+        <li><a class="plain-link" href={`mailto:${email}`}>{email}</a></li>
+      </ul>
+      <div>
+        <p>Відділ продажів: м. Тернопіль, вул. Київська, 7-Д. Понеділок–п'ятниця <span class="nowrap">9:00–17:00</span>, обід <span class="nowrap">13:00–14:00</span></p>
+        <a class="plain-link" href={mapUrl} target="_blank" rel="noopener">Показати на карті</a>
+      </div>
+      <ul>
+        {socials.map((s) => <li><a class="plain-link" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contacts { padding-block: var(--section-y) var(--sp-4); background: var(--color-brand); color: var(--color-on-brand); }
+  h2 { max-width: 22em; }
+  .contacts__phone { display: inline-block; margin-top: var(--sp-3); padding-block: .375rem; font-family: var(--font-display); font-size: var(--fs-phone); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; text-decoration: none; }
+  .contacts__grid { display: grid; gap: var(--sp-3) var(--gap); margin-top: var(--sp-3); }
+  .contacts__grid a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 600; }
+  .contacts__grid p { max-width: 26rem; padding-top: .5rem; }
+  .contacts__phone:active { transform: translateY(1px); }
+  @media (hover: hover) { .contacts__phone:hover { color: var(--color-on-brand-soft); } }
+  @media (min-width: 60rem) {
+    .contacts__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); margin-top: var(--sp-4); }
+  }
+</style>

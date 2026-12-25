@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import mark from "../assets/logo-mark.png";
+import { nav, phone } from "../data/site";
+---
+<header class="header">
+  <div class="container header__row">
+    <a class="logo" href="#top">
+      <Image src={mark} alt="" height={36} densities={[1, 2]} format="webp" loading="eager" />
+      <span>Тернопіль<br />Будконтроль</span>
+    </a>
+    <nav class="header__nav" aria-label="Основне меню">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="header__phone nowrap" href={phone.href}>{phone.label}</a>
+    <details class="menu" data-menu>
+      <summary>Меню</summary>
+      <nav aria-label="Меню сайту">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        <a class="nowrap" href={phone.href}>{phone.label}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.addEventListener("click", (e) => {
+      if ((e.target as Element).closest("a")) menu.open = false;
+    });
+    document.addEventListener("click", (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); }
+  .header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); height: var(--header-h); }
+  .logo { display: inline-flex; align-items: center; gap: .625rem; min-height: var(--tap); color: var(--color-brand); font-family: var(--font-display); font-size: var(--fs-small); font-weight: 700; line-height: 1.12; text-decoration: none; }
+  .logo img { height: 2.25rem; width: auto; }
+  .header__nav, .header__phone { display: none; }
+  .menu summary { display: flex; align-items: center; min-height: var(--tap); padding-inline: var(--sp-2); margin-right: calc(-1 * var(--sp-2)); color: var(--color-brand); font-weight: 600; cursor: pointer; list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu[open] summary { background: var(--color-surface); }
+  .menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: var(--sp-1) var(--space) var(--sp-3); background: var(--color-surface); }
+  .menu:not([open]) nav { display: none; }
+  .menu nav a { display: flex; align-items: center; min-height: 3.25rem; font-family: var(--font-display); font-size: var(--fs-lead); font-weight: 600; text-decoration: none; }
+  .menu nav a:active { color: var(--color-brand); }
+  @media (min-width: 60rem) {
+    .menu { display: none; }
+    .header__nav { display: flex; gap: clamp(1rem, 2.4vw, 2.5rem); margin-left: auto; }
+    .header__nav a, .header__phone { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; white-space: nowrap; }
+    .header__phone { margin-left: clamp(0rem, 2vw, 2rem); color: var(--color-brand); font-weight: 600; }
+  }
+  @media (hover: hover) {
+    .header__nav a:hover, .header__phone:hover, .menu nav a:hover { color: var(--color-brand); text-decoration: underline 2px; text-underline-offset: .4em; }
+  }
+</style>

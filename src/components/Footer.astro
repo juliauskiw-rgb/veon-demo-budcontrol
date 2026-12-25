@@ -1,0 +1,20 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { soon } from "../data/site";
+---
+<footer class="footer on-brand">
+  <div class="container footer__row">
+    <p>ПП «Тернопіль Будконтроль».<br />Строки й характеристики — станом на 25.12.2026.</p>
+    <div class="footer__soon">
+      <FutureLink note={soon}>Умови купівлі</FutureLink>
+      <FutureLink note={soon}>Про компанію</FutureLink>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--sp-2) var(--sp-4); background: var(--color-brand); color: var(--color-on-brand-soft); font-size: var(--fs-small); }
+  .footer__row { display: grid; gap: var(--sp-2) var(--gap); }
+  .footer__soon { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); }
+  @media (min-width: 60rem) { .footer__row { grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); align-items: end; } }
+</style>

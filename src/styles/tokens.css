@@ -1,0 +1,58 @@
+/* Hallmark · shape: one time axis, from dated frames to deadlines to photo series · genre: modern-minimal · theme: custom · job: buy · idea: "Той самий ракурс, інша дата: сайт показує будівництво так, як його перевіряє контролер" · vibe: "dated, plain, exact, flat brand colour, brick"
+ * paper: #FFFFFF · accent: #6495F6 · display: Geologica · body: Golos Text · hero: headline on a flat brand plane, full-width site photo, scale of six dates under it · nav: white bar, four anchors, one phone · footer: continuation of the contacts plane · imagery: client photos · signature: a date slider under which the same building grows from brick to facade
+ * axes: light/geometric-sans/blue · posture: full-palette · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, wide desktop crop could hide the roofline where growth is visible; the frame is anchored to the top of the building */
+/* Hallmark · waive 7b · surface: absolute, contrast 18.0 text on white and 10.7 white on brand · the approved concept fixes a pure white page so the client's logo and site photos keep their real colour */
+/* Hallmark · waive 59 · the only gap under 120px is contacts to footer, both on the same brand plane · the footer is designed as a continuation of the contacts plane, not a separate section */
+/* Hallmark · answered F4 · one action, two inks: the call button is white on the brand plane and brand on white; the switch fill marks the chosen photo series */
+/* Hallmark · answered F19 · the concept sets 400/600 for Golos Text and 700/800 for Geologica; 800 is kept for the deadline years and the main phone */
+/* Hallmark · dismissed F3 · text-wrap: balance is set for h1, h2 and h3 together in global.css, the component rule only limits width */
+/* Values come from design/concept.md (veon-concept). */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #e6edfd;
+  --color-brand: #393186;
+  --color-accent: #6495f6;
+  --color-accent-ink: #15142b;
+  --color-text: #15142b;
+  --color-muted: #54556f;
+  --color-on-brand: #ffffff;
+  --color-on-brand-soft: #cbdafc;
+  --font-display: "Geologica Variable", "Arial", system-ui, sans-serif;
+  --font-body: "Golos Text Variable", "Arial", system-ui, sans-serif;
+  --fs-small: 0.875rem;
+  --fs-body: 1.0625rem;
+  --fs-lead: 1.375rem;
+  --fs-row: clamp(1.375rem, 0.95rem + 1.35vw, 2.125rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2vw, 2.875rem);
+  --fs-h1: clamp(1.75rem, 10.2vw - .25rem, 2.25rem);
+  --fs-year: clamp(5rem, 8.8vw, 8.5rem);
+  --fs-phone: clamp(1.75rem, 9.2vw, 9rem);
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 3rem;
+  --sp-5: 6rem;
+  --sp-6: 9rem;
+  --section-y: clamp(4rem, 2rem + 6vw, 9rem);
+  --space: clamp(1.25rem, 0.2rem + 4.4vw, 4rem);
+  --gap: 1.5rem;
+  --container: 90rem;
+  --radius: 2px;
+  --tap: 2.75rem;
+  --thumb: 1.75rem;
+  --header-h: 3.5rem;
+  --callbar-h: 3.5rem;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-date: 350ms;
+  --dur-bar: 800ms;
+  --dur-photo: 400ms;
+  --dur-series: 250ms;
+  --dur-hover: 200ms;
+}
+@media (min-width: 40rem) {
+  :root { --fs-h1: 5.6vw; }
+}
+@media (min-width: 60rem) {
+  :root { --fs-h1: clamp(2.375rem, 5vw, 5.25rem); --header-h: 4rem; --callbar-h: 0rem; --dur-photo: 600ms; }
+}

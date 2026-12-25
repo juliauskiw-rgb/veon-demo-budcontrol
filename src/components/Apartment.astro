@@ -1,0 +1,26 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import room from "../assets/interior-2025-07-11.jpg";
+---
+<Section id="apartment" class="apt">
+  <Photo src={room} alt="Кімната без оздоблення з вікном і виходом на лоджію" widths={[640, 1000, 1600]} sizes="(min-width: 60rem) 58vw, 100vw" class="apt__photo">Фото з майданчика, <time datetime="2025-07-11">11 липня 2025</time></Photo>
+  <div class="apt__text">
+    <h2>Квартира без оздоблення: стіни, вікна й ваш власний план ремонту</h2>
+    <p>Так виглядала кімната в першій черзі 11 липня 2025 року. Опалення індивідуальне газове. Стелі в першій черзі 2,70 м, у першому пусковому комплексі другої черги 2,50 м. Є підземний паркінг і засклені лоджії.</p>
+  </div>
+</Section>
+
+<style>
+  .apt { display: grid; padding-bottom: var(--section-y); background: var(--color-surface); }
+  .apt__photo :global(.photo__open) { aspect-ratio: 5 / 4; }
+  .apt__photo :global(figcaption) { padding: .625rem var(--space) 0; }
+  .apt__text { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--space) 0; }
+  .apt__text p { max-width: 32rem; }
+  @media (min-width: 60rem) {
+    .apt { --side: max(var(--space), (100% - var(--container)) / 2); grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); padding-bottom: var(--sp-4); }
+    .apt__photo :global(.photo__open) { aspect-ratio: 3 / 2; max-height: 44rem; width: 100%; }
+    .apt__photo :global(figcaption) { padding-left: var(--space); }
+    .apt__text { align-content: end; padding: var(--sp-5) var(--space) 2.5rem var(--sp-5); }
+  }
+</style>

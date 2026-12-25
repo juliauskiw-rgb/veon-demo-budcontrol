@@ -1,0 +1,16 @@
+---
+// AVIF + WebP at the listed widths, each with its own quality; the original file is never shipped.
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { src: ImageMetadata; alt: string; widths: number[]; sizes: string; class?: string; priority?: boolean; [scope: `data-astro-cid-${string}`]: unknown; }
+const { src, alt, widths, sizes, class: cls, priority = false, ...scope } = Astro.props;
+const top = widths[widths.length - 1];
+const [avif, webp] = await Promise.all([
+  getImage({ src, width: top, widths, format: "avif", quality: 46 }),
+  getImage({ src, width: top, widths, format: "webp", quality: 68 }),
+]);
+---
+<picture class={cls} {...scope}>
+  <source type="image/avif" srcset={avif.srcSet.attribute} sizes={sizes} />
+  <img src={webp.src} srcset={webp.srcSet.attribute} sizes={sizes} width={webp.attributes.width} height={webp.attributes.height} alt={alt} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : undefined} decoding={priority ? "sync" : "async"} />
+</picture>

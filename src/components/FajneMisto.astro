@@ -1,0 +1,123 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import render from "../assets/render-fajne-misto.jpg";
+import { soon } from "../data/site";
+
+const from = 2024;
+const years = [2024, 2025, 2026, 2027, 2028, 2029];
+// Position of a date on the shared axis, 0 to 1 (start of 2024 to end of 2029).
+const pos = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  const y = d.getUTCFullYear();
+  const y0 = Date.UTC(y, 0, 1);
+  return Math.round(((y - from + (d.getTime() - y0) / (Date.UTC(y + 1, 0, 1) - y0)) / years.length) * 10000) / 10000;
+};
+const queues = [
+  { name: "Черга 1", year: "2026", text: "147 квартир, 10–11 поверхів, стелі 2,70 м", first: "2025-02-07", end: "2026-12-31" },
+  { name: "Черга 2, перший пусковий комплекс", year: "2027", text: "257 квартир, 8 під'їздів, 7–11 поверхів, стелі 2,50 м", first: "2024-07-29", end: "2027-12-31" },
+  { name: "Черга 2, другий пусковий комплекс", year: "2029", text: "70 квартир, 15 поверхів, монолітний каркас", first: "2026-07-29", end: "2029-12-31" },
+];
+const now = pos("2026-12-15");
+const dots = (iso: string) => iso.split("-").reverse().join(".");
+---
+<Section id="fajne-misto" rec="R-003" class="fm on-accent">
+  <div class="container">
+    <div class="fm__top">
+      <div class="fm__intro">
+        <h2>«Файне Місто» здається у 2026, 2027 і 2029 роках</h2>
+        <p>Один комплекс на вулиці Тарнавського, 474 квартири. Оберіть чергу за строком, до якого готові чекати.</p>
+        <FutureLink note={soon}>Планування квартир</FutureLink>
+      </div>
+      <Photo src={render} alt="Візуалізація ЖК «Файне Місто»: вигляд згори на будинки комплексу" widths={[480, 800, 1280]} sizes="(min-width: 60rem) 42vw, 92vw" class="fm__render">Візуалізація, ЖК «Файне Місто»</Photo>
+    </div>
+
+    <div class="axis" style={`--now:${now}`}>
+      <p class="axis__now"><span>15.12.2026, останні фото</span></p>
+      <div class="axis__years" aria-hidden="true">
+        {years.map((y, i) => <span style={`--i:${i}`}>{y}</span>)}
+      </div>
+      <ol class="axis__list">
+        {queues.map((q) => (
+          <li class="queue" data-reveal="bar" style={`--s:${pos(q.first)};--e:${pos(q.end)}`}>
+            <div class="queue__track" aria-hidden="true">
+              <span class="queue__from">{from}</span>
+              <div class="queue__lane"><div class="queue__bar"></div><span class="queue__first">{dots(q.first)}</span><i></i></div>
+              <span class="queue__to">{years[years.length - 1]}</span>
+            </div>
+            <h3>{q.name}</h3>
+            <p class="queue__term"><span>4 квартал</span> <strong>{q.year}</strong></p>
+            <p class="queue__data">{q.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="axis__note">Смуга починається з дати першого фото на цій сторінці й закінчується заявленим строком здачі.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .fm { padding-block: var(--section-y); background: var(--color-accent); color: var(--color-accent-ink); }
+  .fm__top { display: grid; gap: var(--sp-4); }
+  .fm__intro { display: grid; gap: var(--sp-2); justify-items: start; align-content: start; }
+  .fm__intro p { max-width: 34rem; }
+
+  .axis { position: relative; margin-top: var(--sp-4); }
+  .axis__now { display: flex; align-items: center; gap: .75rem; margin-bottom: var(--sp-3); font-size: var(--fs-small); font-weight: 600; }
+  .axis__now::before { content: ""; width: 2.25rem; height: 3px; background: var(--color-bg); }
+  .axis__years { display: none; }
+  .axis__list { display: grid; gap: var(--sp-4); }
+  .axis__note { max-width: 34rem; margin-top: var(--sp-4); font-size: var(--fs-small); }
+
+  .queue { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: var(--sp-3); grid-template-rows: auto auto 1fr; }
+  .queue__track { grid-row: 1 / 4; display: grid; grid-template-rows: auto minmax(8rem, 1fr) auto; gap: .25rem; font-size: var(--fs-small); font-weight: 600; line-height: 1.2; }
+  .queue__lane { position: relative; }
+  .queue__lane::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 2px; margin-left: -1px; background: var(--color-text); }
+  .queue__bar { position: absolute; top: calc(var(--s) * 100%); height: calc((var(--e) - var(--s)) * 100%); left: calc(50% - .625rem); width: 1.25rem; background: var(--color-brand); transform-origin: 50% 0; transition: transform var(--dur-bar) var(--ease-out); }
+  .queue__lane i { position: absolute; top: calc(var(--now) * 100%); inset-inline: 0; height: 3px; margin-top: -1px; background: var(--color-bg); }
+  .queue__first { display: none; }
+  :global(.js) .queue:not(:global(.is-visible)) .queue__bar { transform: scaleY(0); }
+  .queue h3 { font-size: var(--fs-lead); line-height: 1.2; }
+  .queue__term { margin-top: var(--sp-1); font-weight: 600; line-height: 1.2; }
+  .queue__term strong { display: block; font-family: var(--font-display); font-size: var(--fs-year); font-weight: 800; line-height: .95; letter-spacing: -.03em; }
+  .queue__data { margin-top: var(--sp-1); }
+
+  @media (min-width: 60rem) {
+    .fm__top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap); }
+    .fm__intro { padding-right: var(--sp-4); }
+    .axis { --w: 75; margin-top: var(--sp-5); }
+    .axis__now { position: relative; display: block; margin: 0 0 var(--sp-1); height: 1.5rem; }
+    .axis__now::before { display: none; }
+    .axis__now span { position: absolute; left: calc(var(--now) * var(--w) * 1%); padding-left: .625rem; white-space: nowrap; }
+    /* The line of the latest photos crosses all three bars. */
+    .axis::after { content: ""; position: absolute; top: 0; bottom: 5.5rem; left: calc(var(--now) * var(--w) * 1%); width: 3px; margin-left: -1px; background: var(--color-bg); }
+    .axis__years { position: relative; display: block; height: 2.25rem; border-bottom: 2px solid var(--color-text); width: calc(var(--w) * 1%); font-size: var(--fs-small); font-weight: 600; }
+    .axis__years span { position: absolute; left: calc(var(--i) / 6 * 100%); bottom: 0; padding: 0 0 .25rem .5rem; border-left: 2px solid var(--color-text); line-height: 1.1; }
+    .axis__list { gap: var(--sp-3); padding-top: var(--sp-3); }
+    .queue { position: relative; display: block; }
+    .queue__term { margin: 0; padding-left: calc(var(--e) * var(--w) * 1% + 1rem); }
+    .queue__term strong { line-height: .9; }
+    .queue { display: flex; flex-direction: column; }
+    .queue__term { order: 1; position: relative; z-index: 1; pointer-events: none; }
+    .queue h3 { order: 2; }
+    .queue__data { order: 3; margin-top: .25rem; }
+    .queue h3, .queue__data { margin-left: calc(var(--s) * var(--w) * 1%); max-width: calc((var(--now) - var(--s)) * var(--w) * 1% - 1rem); }
+    .queue:last-child h3, .queue:last-child .queue__data { margin-left: calc(var(--now) * var(--w) * 1% + .75rem); max-width: none; }
+    .queue h3 { margin-top: .75rem; }
+    .queue__track { position: absolute; top: 1.4rem; height: calc(var(--fs-year) * .8); left: 0; width: calc(var(--w) * 1%); display: block; }
+    .queue__from, .queue__to { display: none; }
+    .queue__lane { height: 100%; }
+    .queue__lane::before { display: none; }
+    .queue__lane i { display: none; }
+    .queue__bar { left: calc(var(--s) * 100%); width: calc((var(--e) - var(--s)) * 100%); top: auto; bottom: 0; height: 3rem; transform-origin: 0 50%; }
+    :global(.js) .queue:not(:global(.is-visible)) .queue__bar { transform: scaleX(0); }
+    .queue__first { position: absolute; display: flex; align-items: center; left: calc(var(--s) * 100% + 1rem); bottom: 0; height: 3rem; color: var(--color-on-brand); transition: opacity 200ms linear 200ms; }
+    .queue:last-child .queue__first { left: calc(var(--now) * 100% + .75rem); }
+    :global(.js) .queue:not(:global(.is-visible)) .queue__first { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .queue:not(:global(.is-visible)) .queue__bar { transform: none; }
+    :global(.js) .queue:not(:global(.is-visible)) .queue__first { opacity: 1; }
+  }
+</style>

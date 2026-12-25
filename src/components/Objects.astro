@@ -1,0 +1,81 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import { soon } from "../data/site";
+import luch from "../assets/obj-luchakovskoho-2025-11-28.jpg";
+import lviv from "../assets/obj-lvivskyi-2026-01-24.jpg";
+import tarn from "../assets/obj-tarnavskoho.jpg";
+import mona from "../assets/obj-monako.jpg";
+
+const rows = [
+  { key: "luch", name: "ЖК на вул. Лучаковського, 4-А", text: "467 квартир, 10 поверхів" },
+  { key: "lviv", name: "ЖК «Львівський», вул. Львівська, 29", text: "285 квартир, 10–11 поверхів" },
+  { key: "tarn", name: "ЖК у провулку Тарнавського, 2", text: "219 квартир, зданий 02.02.2021" },
+  { name: "ЖК на вул. Миру, 6-А", text: "66 квартир, 2020" },
+  { name: "Торговий комплекс, вул. 15 Квітня, 1-И", text: "780 кв. м, 2020" },
+  { key: "mona", name: "ЖК «Монако», вул. Тернопільська, 8б, 8г", text: "138 квартир, 2016" },
+  { name: "ЖК «Галичина», вул. Київська, 7-Д", text: "85 квартир, 2014" },
+];
+const half = "(min-width: 60rem) 24vw, 45vw";
+---
+<Section id="objects" rec="R-002" class="objects">
+  <div class="container objects__grid">
+    <div class="objects__intro">
+      <h2>Сім об'єктів здано, від Київської до Лучаковського</h2>
+      <p>Працюємо в Тернополі з 2010 року. Загальна площа реалізованих проєктів — понад 100 000 кв. м.</p>
+    </div>
+    <ul class="objects__list">
+      {rows.map((r) => (
+        <li data-row={r.key}><span class="objects__name">{r.name}</span> <span class="objects__text">{r.text}</span></li>
+      ))}
+    </ul>
+    <div class="objects__photos">
+      <Photo src={luch} alt="Цегляні будинки ЖК на вулиці Лучаковського" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 40vw, 92vw" class="obj obj--luch">Вул. Лучаковського, 4-А, <time datetime="2025-11-28">28 листопада 2025</time></Photo>
+      <Photo src={lviv} alt="Будинок ЖК «Львівський» узимку" widths={[320, 640, 960]} sizes={half} class="obj obj--lviv">ЖК «Львівський», <time datetime="2026-01-24">24 січня 2026</time></Photo>
+      <Photo src={tarn} alt="Жовто-цегляний будинок у провулку Тарнавського, 2" widths={[320, 640, 960]} sizes={half} class="obj obj--tarn">Провулок Тарнавського, 2</Photo>
+      <Photo src={mona} alt="ЖК «Монако» на вулиці Тернопільській" widths={[320, 640, 960]} sizes={half} class="obj obj--mona">ЖК «Монако»</Photo>
+    </div>
+    <div class="objects__trade">
+      <p>Шукаєте приміщення для бізнесу? У першій черзі «Файного Міста» їх 55, у другій — 15. Наявність уточнюйте телефоном.</p>
+      <FutureLink note={soon}>Комерційні приміщення</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .objects { padding-block: var(--section-y); }
+  .objects__grid { display: grid; gap: var(--sp-4); }
+  .objects__intro { display: grid; gap: var(--sp-2); }
+  .objects__intro p { max-width: 34rem; }
+  .objects__list { display: grid; gap: var(--sp-3); }
+  .objects__name { display: block; font-family: var(--font-display); font-size: var(--fs-row); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+  .objects__text { display: block; margin-top: .25rem; color: var(--color-muted); }
+  .objects__photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-2); align-items: start; }
+  .obj--luch, .obj--mona { grid-column: 1 / -1; }
+  .obj :global(.photo__open) { aspect-ratio: 3 / 2; }
+  .obj--lviv :global(.photo__open) { aspect-ratio: 4 / 5; }
+  .obj :global(figcaption) { margin-top: .5rem; }
+  .objects__trade { display: grid; gap: var(--sp-1); justify-items: start; padding: var(--sp-3); background: var(--color-surface); }
+  .objects__trade p { max-width: 38rem; }
+  .objects__trade :global(.future-link) { color: var(--color-brand); }
+
+  @media (min-width: 60rem) {
+    .objects__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: var(--sp-5); }
+    .objects__photos { grid-column: 2; grid-row: 1 / 4; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+    .obj--lviv { grid-column: 1 / 4; }
+    .obj--tarn { grid-column: 4 / 6; }
+    .obj--mona { grid-column: 2 / 6; }
+    .obj--tarn :global(.photo__open) { aspect-ratio: 3 / 4; }
+    .objects__trade { align-self: end; }
+  }
+  @media (min-width: 60rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .obj { transition: opacity var(--dur-hover) linear; }
+    .objects__name { transition: color var(--dur-hover) linear; }
+    [data-row]:hover .objects__name { color: var(--color-brand); }
+    .objects__grid:has([data-row="luch"]:hover) .obj:not(.obj--luch),
+    .objects__grid:has([data-row="lviv"]:hover) .obj:not(.obj--lviv),
+    .objects__grid:has([data-row="tarn"]:hover) .obj:not(.obj--tarn),
+    .objects__grid:has([data-row="mona"]:hover) .obj:not(.obj--mona) { opacity: .35; }
+  }
+</style>

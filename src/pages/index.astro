@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import FajneMisto from "../components/FajneMisto.astro";
+import Progress from "../components/Progress.astro";
+import Apartment from "../components/Apartment.astro";
+import Objects from "../components/Objects.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phone, morePhones, email, socials } from "../data/site";
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Тернопіль Будконтроль",
+  legalName: "ПП «Тернопіль Будконтроль»",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Київська, 7-Д", addressLocality: "Тернопіль", addressCountry: "UA" },
+  telephone: [phone, ...morePhones].map((p) => p.href.replace("tel:", "")),
+  email,
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base
+  lang="uk"
+  title="Квартири в новобудовах Тернополя — Тернопіль Будконтроль"
+  description="ЖК «Файне Місто» в Тернополі: три строки здачі, 2026, 2027 і 2029 роки. Датовані фото з майданчика, здані об'єкти, телефони відділу продажів."
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
+  <Header slot="header" />
+  <Hero />
+  <FajneMisto />
+  <Progress />
+  <Apartment />
+  <Objects />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <CallBar />
+  </Fragment>
+</Base>
